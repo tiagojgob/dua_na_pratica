@@ -1,0 +1,1981 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portal Formativo DUA na Prática: Educação Anticapacitista — Colégio Estadual Dr. Mário A. T. de Freitas. Capacitação docente em Desenho Universal para a Aprendizagem e Educação Inclusiva.">
+  <title>DUA na Prática: Educação Anticapacitista | Colégio Estadual Dr. Mário A. T. de Freitas</title>
+  <style>
+    /* ==========================================================================
+       1. VARIÁVEIS CSS E TOKENS DE DESIGN (WCAG 2.1 AA/AAA)
+       ========================================================================== */
+    :root {
+      /* Paleta Institucional Acessível (Contraste mínimo 4.5:1) */
+      --cor-primaria: #0A4D68;          /* Azul-petróleo profundo */
+      --cor-primaria-escura: #063447;   /* Azul-petróleo mais escuro */
+      --cor-primaria-clara: #E6F2F6;    /* Fundo suave azulado */
+      --cor-fundo: #F4F7F9;             /* Branco gelo */
+      --cor-superficie: #FFFFFF;        /* Branco puro para cards */
+      --cor-texto: #1E293B;             /* Cinza grafite (contraste > 12:1) */
+      --cor-texto-secundario: #334155;  /* Cinza grafite médio (contraste > 9:1) */
+      --cor-destaque-claro: #9A4407;    /* Âmbar/mostarda escuro sobre fundo claro (> 5.9:1) */
+      --cor-destaque-escuro: #FBBF24;   /* Âmbar/mostarda claro sobre azul-petróleo (> 8.5:1) */
+      --cor-borda: #CBD5E1;
+      --cor-sucesso: #14532D;
+      --cor-sucesso-fundo: #DCFCE7;
+      --cor-erro: #7F1D1D;
+      --cor-erro-fundo: #FEE2E2;
+      --cor-aviso: #78350F;
+      --cor-aviso-fundo: #FEF3C7;
+      --cor-foco: #B45309;
+
+      /* Tipografia e Espaçamento */
+      --fonte-principal: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --line-height-base: 1.65;
+      --letter-spacing-base: 0em;
+      --word-spacing-base: 0em;
+      --espaco-paragrafo: 1rem;
+
+      /* Dimensões e Bordas */
+      --raio-borda: 0.75rem;
+      --raio-pequeno: 0.5rem;
+      --sombra-suave: 0 4px 12px rgba(6, 52, 71, 0.08);
+      --sombra-media: 0 8px 24px rgba(6, 52, 71, 0.12);
+      --largura-maxima: 72rem;
+      --altura-barra-a11y: 3.5rem;
+    }
+
+    /* ==========================================================================
+       2. MODOS DE ACESSIBILIDADE (ALTO CONTRASTE E LEITURA FÁCIL)
+       ========================================================================== */
+    html[data-contrast="high"] {
+      --cor-primaria: #000000;
+      --cor-primaria-escura: #000000;
+      --cor-primaria-clara: #111111;
+      --cor-fundo: #000000;
+      --cor-superficie: #000000;
+      --cor-texto: #FFFFFF;
+      --cor-texto-secundario: #FFFFFF;
+      --cor-destaque-claro: #FFFF00;
+      --cor-destaque-escuro: #FFFF00;
+      --cor-borda: #FFFFFF;
+      --cor-sucesso: #00FF88;
+      --cor-sucesso-fundo: #002211;
+      --cor-erro: #FF8888;
+      --cor-erro-fundo: #220000;
+      --cor-aviso: #FFFF00;
+      --cor-aviso-fundo: #222200;
+      --cor-foco: #00FFFF;
+      --sombra-suave: none;
+      --sombra-media: none;
+    }
+
+    html[data-contrast="high"] a,
+    html[data-contrast="high"] .nav-link {
+      color: #00FFFF;
+      text-decoration: underline;
+    }
+
+    html[data-contrast="high"] .btn-primario,
+    html[data-contrast="high"] .tab-btn[aria-selected="true"] {
+      background-color: #FFFF00;
+      color: #000000;
+      border: 2px solid #FFFFFF;
+    }
+
+    html[data-contrast="high"] .card,
+    html[data-contrast="high"] .accordion-item,
+    html[data-contrast="high"] .simulador-card,
+    html[data-contrast="high"] .checklist-grupo,
+    html[data-contrast="high"] .aside-destaque,
+    html[data-contrast="high"] .tab-panel {
+      border: 2px solid #FFFFFF;
+    }
+
+    html[data-reading="easy"] {
+      --line-height-base: 2;
+      --letter-spacing-base: 0.06em;
+      --word-spacing-base: 0.16em;
+      --espaco-paragrafo: 1.5rem;
+    }
+
+    /* ==========================================================================
+       3. RESET E BASE SEMÂNTICA
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 100%;
+      scroll-behavior: smooth;
+      scroll-padding-top: 8.5rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--fonte-principal);
+      background-color: var(--cor-fundo);
+      color: var(--cor-texto);
+      line-height: var(--line-height-base);
+      letter-spacing: var(--letter-spacing-base);
+      word-spacing: var(--word-spacing-base);
+      padding-top: var(--altura-barra-a11y);
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: var(--espaco-paragrafo);
+    }
+
+    h1, h2, h3, h4 {
+      margin-top: 0;
+      line-height: 1.25;
+      color: var(--cor-primaria-escura);
+    }
+
+    html[data-contrast="high"] h1,
+    html[data-contrast="high"] h2,
+    html[data-contrast="high"] h3,
+    html[data-contrast="high"] h4 {
+      color: #FFFF00;
+    }
+
+    /* Foco Visível de Alto Contraste (:focus-visible) */
+    :focus-visible {
+      outline: 3px solid var(--cor-foco);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* Classe utilitária apenas para leitores de tela */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 1rem;
+      z-index: 2000;
+      background-color: var(--cor-destaque-escuro);
+      color: #063447;
+      font-weight: 700;
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--raio-pequeno);
+      text-decoration: none;
+      border: 2px solid #063447;
+      transition: top 0.2s ease;
+    }
+
+    .skip-link:focus {
+      top: 0.5rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--largura-maxima);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* ==========================================================================
+       4. BARRA DE FERRAMENTAS DE ACESSIBILIDADE (FIXA NO TOPO)
+       ========================================================================== */
+    .a11y-toolbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background-color: var(--cor-primaria-escura);
+      color: #FFFFFF;
+      border-bottom: 2px solid var(--cor-destaque-escuro);
+      min-height: var(--altura-barra-a11y);
+      display: flex;
+      align-items: center;
+      padding: 0.4rem 0;
+    }
+
+    .a11y-toolbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .a11y-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .a11y-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--cor-destaque-escuro);
+      margin-right: 0.25rem;
+    }
+
+    .a11y-btn {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 0.375rem;
+      padding: 0.35rem 0.65rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .a11y-btn:hover {
+      background-color: var(--cor-destaque-escuro);
+      color: #063447;
+      border-color: var(--cor-destaque-escuro);
+    }
+
+    .a11y-btn[aria-pressed="true"] {
+      background-color: var(--cor-destaque-escuro);
+      color: #063447;
+      border-color: #FFFFFF;
+    }
+
+    .a11y-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* ==========================================================================
+       5. HEADER E NAVEGAÇÃO PRINCIPAL
+       ========================================================================== */
+    .site-header {
+      background-color: var(--cor-superficie);
+      border-bottom: 1px solid var(--cor-borda);
+      position: sticky;
+      top: var(--altura-barra-a11y);
+      z-index: 900;
+      box-shadow: var(--sombra-suave);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 0;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--cor-primaria-escura);
+    }
+
+    .brand-icon {
+      width: 2.75rem;
+      height: 2.75rem;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--cor-primaria-escura);
+    }
+
+    .brand-subtitle {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--cor-destaque-claro);
+    }
+
+    html[data-contrast="high"] .brand-title {
+      color: #FFFFFF;
+    }
+
+    .nav-toggle {
+      display: none;
+      background-color: var(--cor-primaria);
+      color: #FFFFFF;
+      border: 2px solid var(--cor-primaria);
+      border-radius: var(--raio-pequeno);
+      padding: 0.5rem 0.85rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .main-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .nav-link {
+      display: inline-block;
+      padding: 0.5rem 0.85rem;
+      color: var(--cor-texto);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border-radius: var(--raio-pequeno);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background-color: var(--cor-primaria-clara);
+      color: var(--cor-primaria-escura);
+    }
+
+    /* ==========================================================================
+       6. HERO SECTION
+       ========================================================================== */
+    .hero {
+      background: linear-gradient(135deg, var(--cor-primaria-escura) 0%, var(--cor-primaria) 100%);
+      color: #FFFFFF;
+      padding: 3.5rem 0;
+      border-bottom: 4px solid var(--cor-destaque-escuro);
+    }
+
+    html[data-contrast="high"] .hero {
+      background: #000000;
+      border-bottom: 3px solid #FFFF00;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background-color: rgba(251, 191, 36, 0.18);
+      color: var(--cor-destaque-escuro);
+      border: 1px solid var(--cor-destaque-escuro);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      color: #FFFFFF;
+      font-size: clamp(1.75rem, 3.2vw, 2.65rem);
+      margin-bottom: 1.25rem;
+    }
+
+    html[data-contrast="high"] .hero h1 {
+      color: #FFFF00;
+    }
+
+    .hero-lead {
+      font-size: 1.125rem;
+      color: #E2E8F0;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.35rem;
+      border-radius: var(--raio-pequeno);
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-destaque {
+      background-color: var(--cor-destaque-escuro);
+      color: #063447;
+    }
+
+    .btn-destaque:hover {
+      background-color: #FCD34D;
+    }
+
+    .btn-primario {
+      background-color: var(--cor-primaria);
+      color: #FFFFFF;
+    }
+
+    .btn-primario:hover {
+      background-color: var(--cor-primaria-escura);
+    }
+
+    .btn-secundario {
+      background-color: transparent;
+      color: #FFFFFF;
+      border-color: #FFFFFF;
+    }
+
+    .btn-secundario:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-outline {
+      background-color: var(--cor-superficie);
+      color: var(--cor-primaria-escura);
+      border-color: var(--cor-primaria);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--cor-primaria-clara);
+    }
+
+    .btn-ouvir {
+      background-color: var(--cor-primaria-clara);
+      color: var(--cor-primaria-escura);
+      border: 1px solid var(--cor-primaria);
+      padding: 0.45rem 0.9rem;
+      font-size: 0.875rem;
+      border-radius: 999px;
+    }
+
+    .btn-ouvir:hover {
+      background-color: var(--cor-primaria);
+      color: #FFFFFF;
+    }
+
+    /* Ilustração SVG e Legenda de Audiodescrição */
+    .figure-svg {
+      margin: 0;
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--raio-borda);
+      padding: 1rem;
+    }
+
+    .figure-svg svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--raio-pequeno);
+    }
+
+    .figcaption-ad {
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: #E2E8F0;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 0.65rem;
+    }
+
+    .figcaption-ad strong {
+      color: var(--cor-destaque-escuro);
+    }
+
+    /* ==========================================================================
+       7. SEÇÕES PRINCIPAIS
+       ========================================================================== */
+    .section {
+      padding: 4rem 0;
+    }
+
+    .section-alt {
+      background-color: var(--cor-superficie);
+      border-top: 1px solid var(--cor-borda);
+      border-bottom: 1px solid var(--cor-borda);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-kicker {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cor-destaque-claro);
+      margin-bottom: 0.35rem;
+    }
+
+    .section h2 {
+      font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-intro {
+      max-width: 52rem;
+      color: var(--cor-texto-secundario);
+      font-size: 1.05rem;
+    }
+
+    /* Comparativo Modelo Médico vs Modelo Social */
+    .modelos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .card {
+      background-color: var(--cor-superficie);
+      border: 1px solid var(--cor-borda);
+      border-radius: var(--raio-borda);
+      padding: 1.5rem;
+      box-shadow: var(--sombra-suave);
+    }
+
+    .card-modelo-medico {
+      border-top: 5px solid #991B1B;
+    }
+
+    .card-modelo-social {
+      border-top: 5px solid var(--cor-primaria);
+    }
+
+    .badge-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .badge-erro {
+      background-color: var(--cor-erro-fundo);
+      color: var(--cor-erro);
+    }
+
+    .badge-sucesso {
+      background-color: var(--cor-sucesso-fundo);
+      color: var(--cor-sucesso);
+    }
+
+    /* ==========================================================================
+       8. CARDS INTERATIVOS EXPANSÍVEIS (ANTICAPACITISMO)
+       ========================================================================== */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .accordion-item {
+      background-color: var(--cor-superficie);
+      border: 1px solid var(--cor-borda);
+      border-radius: var(--raio-borda);
+      overflow: hidden;
+      box-shadow: var(--sombra-suave);
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      text-align: left;
+      background-color: var(--cor-superficie);
+      color: var(--cor-primaria-escura);
+      border: none;
+      padding: 1.25rem 1.5rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .accordion-trigger:hover {
+      background-color: var(--cor-primaria-clara);
+    }
+
+    html[data-contrast="high"] .accordion-trigger {
+      color: #FFFF00;
+    }
+
+    .accordion-icon {
+      font-size: 1.25rem;
+      font-weight: 800;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .accordion-trigger[aria-expanded="true"] .accordion-icon {
+      transform: rotate(45deg);
+    }
+
+    .accordion-panel {
+      padding: 0 1.5rem 1.5rem;
+      border-top: 1px solid var(--cor-borda);
+      padding-top: 1.25rem;
+    }
+
+    .accordion-panel[hidden] {
+      display: none;
+    }
+
+    /* Tabela Interativa de Linguagem Anticapacitista */
+    .linguagem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .linguagem-card {
+      background-color: var(--cor-fundo);
+      border: 1px solid var(--cor-borda);
+      border-radius: var(--raio-pequeno);
+      padding: 1rem;
+    }
+
+    .evite-box {
+      color: var(--cor-erro);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .prefira-box {
+      color: var(--cor-sucesso);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Aside de Destaque */
+    .aside-destaque {
+      background-color: var(--cor-primaria-clara);
+      border-left: 6px solid var(--cor-destaque-claro);
+      border-radius: var(--raio-pequeno);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .aside-destaque h3 {
+      margin-bottom: 0.25rem;
+      color: var(--cor-primaria-escura);
+    }
+
+    /* ==========================================================================
+       9. SISTEMA DE ABAS WAI-ARIA (3 PRINCÍPIOS DO DUA)
+       ========================================================================== */
+    .tabs-wrapper {
+      margin-top: 1.5rem;
+    }
+
+    .tablist {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tab-btn {
+      background-color: var(--cor-fundo);
+      color: var(--cor-texto);
+      border: 2px solid var(--cor-borda);
+      border-radius: var(--raio-pequeno);
+      padding: 1rem 1.25rem;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--cor-primaria);
+      background-color: var(--cor-primaria-clara);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--cor-primaria);
+      color: #FFFFFF;
+      border-color: var(--cor-primaria-escura);
+      box-shadow: var(--sombra-suave);
+    }
+
+    .tab-sub {
+      font-size: 0.82rem;
+      font-weight: 500;
+      opacity: 0.9;
+    }
+
+    .tab-panel {
+      background-color: var(--cor-fundo);
+      border: 1px solid var(--cor-borda);
+      border-radius: var(--raio-borda);
+      padding: 2rem;
+    }
+
+    .tab-panel[hidden] {
+      display: none;
+    }
+
+    .estrategias-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .estrategia-card {
+      background-color: var(--cor-superficie);
+      border: 1px solid var(--cor-borda);
+      border-radius: var(--raio-pequeno);
+      padding: 1.15rem;
+    }
+
+    .exemplo-aula {
+      background-color: var(--cor-superficie);
+      border-left: 5px solid var(--cor-primaria);
+      border-radius: var(--raio-pequeno);
+      padding: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    /* ==========================================================================
+       10. LABORATÓRIO PRÁTICO (SIMULADOR INTERATIVO)
+       ========================================================================== */
+    .simulador-status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background-color: var(--cor-superficie);
+      border: 1px solid var(--cor-borda);
+      border-radius: var(--raio-pequeno);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .placar-texto {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--cor-primaria-escura);
+    }
+
+    .simulador-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .simulador-card {
+      background-color: var(--cor-superficie);
+      border: 1px solid var(--cor-borda);
+      border-radius: var(--raio-borda);
+      padding: 1.5rem;
+      box-shadow: var(--sombra-suave);
+    }
+
+    .opcoes-grupo {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .opcao-btn {
+      text-align: left;
+      background-color: var(--cor-fundo);
+      color: var(--cor-texto);
+      border: 2px solid var(--cor-borda);
+      border-radius: var(--raio-pequeno);
+      padding: 0.9rem 1.15rem;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .opcao-btn:hover:not(:disabled) {
+      border-color: var(--cor-primaria);
+      background-color: var(--cor-primaria-clara);
+    }
+
+    .opcao-btn.correta {
+      border-color: var(--cor-sucesso);
+      background-color: var(--cor-sucesso-fundo);
+      color: var(--cor-sucesso);
+      font-weight: 700;
+    }
+
+    .opcao-btn.incorreta {
+      border-color: var(--cor-erro);
+      background-color: var(--cor-erro-fundo);
+      color: var(--cor-erro);
+    }
+
+    .feedback-box {
+      margin-top: 1rem;
+      padding: 1rem 1.25rem;
+      border-radius: var(--raio-pequeno);
+      font-size: 0.95rem;
+    }
+
+    .feedback-box[hidden] {
+      display: none;
+    }
+
+    .feedback-positivo {
+      background-color: var(--cor-sucesso-fundo);
+      color: var(--cor-sucesso);
+      border-left: 5px solid var(--cor-sucesso);
+    }
+
+    .feedback-reflexao {
+      background-color: var(--cor-aviso-fundo);
+      color: var(--cor-aviso);
+      border-left: 5px solid var(--cor-aviso);
+    }
+
+    /* ==========================================================================
+       11. CHECKLIST INTERATIVO DE PLANEJAMENTO DUA
+       ========================================================================== */
+    .progresso-container {
+      background-color: var(--cor-fundo);
+      border: 1px solid var(--cor-borda);
+      border-radius: var(--raio-pequeno);
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .progresso-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+      font-weight: 700;
+    }
+
+    .progresso-barra-trilha {
+      width: 100%;
+      height: 1rem;
+      background-color: var(--cor-borda);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progresso-barra-preenchimento {
+      height: 100%;
+      width: 0%;
+      background-color: var(--cor-primaria);
+      transition: width 0.25s ease;
+    }
+
+    html[data-contrast="high"] .progresso-barra-preenchimento {
+      background-color: #FFFF00;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .checklist-grupo {
+      background-color: var(--cor-fundo);
+      border: 1px solid var(--cor-borda);
+      border-radius: var(--raio-borda);
+      padding: 1.25rem;
+    }
+
+    .checklist-grupo h3 {
+      font-size: 1.05rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--cor-primaria);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      margin-bottom: 0.85rem;
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 1.25rem;
+      height: 1.25rem;
+      margin-top: 0.2rem;
+      flex-shrink: 0;
+      accent-color: var(--cor-primaria);
+      cursor: pointer;
+    }
+
+    .checklist-acoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    /* ==========================================================================
+       12. FOOTER INSTITUCIONAL
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--cor-primaria-escura);
+      color: #E2E8F0;
+      padding: 3rem 0 2rem;
+      border-top: 4px solid var(--cor-destaque-escuro);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .site-footer h2,
+    .site-footer h3 {
+      color: #FFFFFF;
+      font-size: 1.15rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-list {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+
+    .footer-list li {
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 1.25rem;
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    /* ==========================================================================
+       13. RESPONSIVIDADE
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .modelos-grid,
+      .tablist,
+      .estrategias-grid,
+      .checklist-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-top: 6rem;
+      }
+
+      .site-header {
+        top: 6rem;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .main-nav {
+        display: none;
+        width: 100%;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--cor-borda);
+      }
+
+      .main-nav.aberto {
+        display: block;
+      }
+
+      .header-inner {
+        flex-wrap: wrap;
+      }
+
+      .main-nav ul {
+        flex-direction: column;
+      }
+
+      .nav-link {
+        width: 100%;
+      }
+    }
+
+    /* ==========================================================================
+       14. ESTILOS DE IMPRESSÃO (@media print)
+       ========================================================================== */
+    @media print {
+      .a11y-toolbar,
+      .site-header,
+      .hero-actions,
+      .btn-ouvir,
+      .checklist-acoes,
+      #simulador {
+        display: none !important;
+      }
+
+      body {
+        padding-top: 0;
+        background: #FFFFFF;
+        color: #000000;
+      }
+
+      .hero {
+        background: #FFFFFF;
+        color: #000000;
+        border-bottom: 2px solid #000000;
+        padding: 1rem 0;
+      }
+
+      .hero h1, .hero-lead, .figcaption-ad {
+        color: #000000;
+      }
+
+      .checklist-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Skip Link para navegação rápida via teclado -->
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+  <!-- Região ARIA Live para anúncios dinâmicos de leitores de tela -->
+  <div id="aria-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Barra de Ferramentas de Acessibilidade Fixa no Topo -->
+  <div class="a11y-toolbar" role="region" aria-label="Barra de ferramentas de acessibilidade">
+    <div class="container a11y-toolbar-inner">
+      <div class="a11y-group" role="group" aria-label="Controles de visualização">
+        <span class="a11y-label" aria-hidden="true">Acessibilidade:</span>
+        <button type="button" class="a11y-btn" id="btn-diminuir-fonte" aria-label="Diminuir tamanho da fonte">A-</button>
+        <button type="button" class="a11y-btn" id="btn-resetar-fonte" aria-label="Redefinir tamanho da fonte">A</button>
+        <button type="button" class="a11y-btn" id="btn-aumentar-fonte" aria-label="Aumentar tamanho da fonte">A+</button>
+        <button type="button" class="a11y-btn" id="btn-alto-contraste" aria-pressed="false">Alto Contraste</button>
+        <button type="button" class="a11y-btn" id="btn-leitura-facil" aria-pressed="false">Leitura Fácil</button>
+      </div>
+
+      <div class="a11y-group" role="group" aria-label="Leitor de texto em voz alta">
+        <span class="a11y-label" aria-hidden="true">Áudio:</span>
+        <button type="button" class="a11y-btn" id="btn-tts-play">▶ Ouvir Página</button>
+        <button type="button" class="a11y-btn" id="btn-tts-pause" disabled>⏸ Pausar</button>
+        <button type="button" class="a11y-btn" id="btn-tts-stop" disabled>■ Parar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cabeçalho Institucional e Navegação -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Início — Colégio Estadual Dr. Mário A. T. de Freitas">
+        <svg class="brand-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <rect width="48" height="48" rx="10" fill="#0A4D68"/>
+          <circle cx="24" cy="16" r="6" fill="#FBBF24"/>
+          <path d="M12 36c0-6.627 5.373-12 12-12s12 5.373 12 12" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M8 24h6M34 24h6" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">Colégio Estadual Dr. Mário A. T. de Freitas</span>
+          <span class="brand-subtitle">Portal Formativo: DUA na Prática</span>
+        </div>
+      </a>
+
+      <button type="button" class="nav-toggle" id="btn-menu-mobile" aria-expanded="false" aria-controls="nav-principal">
+        Menu ☰
+      </button>
+
+      <nav class="main-nav" id="nav-principal" aria-label="Navegação principal do portal">
+        <ul>
+          <li><a href="#anticapacitismo" class="nav-link">Anticapacitismo</a></li>
+          <li><a href="#principios-dua" class="nav-link">3 Princípios do DUA</a></li>
+          <li><a href="#simulador" class="nav-link">Laboratório Prático</a></li>
+          <li><a href="#checklist" class="nav-link">Checklist Docente</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main id="conteudo-principal" tabindex="-1">
+    <!-- Hero Section -->
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-badge">Formação Continuada Docente • Educação Inclusiva</span>
+          <h1 id="hero-titulo">Desenho Universal para a Aprendizagem (DUA): Planejando para Todos, Sem Exceções</h1>
+          <p class="hero-lead">
+            Pelo <strong>Modelo Social da Deficiência</strong>, a barreira não está no estudante, mas no ambiente, nos materiais inacessíveis e no planejamento rígido. Planejar com o DUA é garantir equidade, autonomia e protagonismo desde o primeiro rascunho da aula.
+          </p>
+          <div class="hero-actions">
+            <a href="#principios-dua" class="btn btn-destaque">Explorar os 3 Princípios</a>
+            <a href="#simulador" class="btn btn-secundario">Ir para o Laboratório Prático</a>
+          </div>
+        </div>
+
+        <figure class="figure-svg">
+          <svg viewBox="0 0 420 280" role="img" aria-labelledby="svg-hero-title svg-hero-desc">
+            <title id="svg-hero-title">Múltiplos caminhos de aprendizagem no Desenho Universal</title>
+            <desc id="svg-hero-desc">Ilustração vetorial em fundo azul-petróleo mostrando três caminhos curvos em âmbar, branco e azul-claro convergindo para um livro aberto iluminado, rodeado por quatro figuras estilizadas representando estudantes diversos em protagonismo.</desc>
+            <rect width="420" height="280" rx="12" fill="#063447"/>
+            <!-- Caminhos convergentes -->
+            <path d="M35 230 C110 230, 140 160, 210 140" fill="none" stroke="#FBBF24" stroke-width="6" stroke-linecap="round"/>
+            <path d="M35 140 C110 140, 150 140, 210 140" fill="none" stroke="#7DD3FC" stroke-width="6" stroke-linecap="round"/>
+            <path d="M35 55 C110 55, 140 120, 210 140" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+            <!-- Núcleo de aprendizagem (Livro/Conhecimento) -->
+            <circle cx="290" cy="140" r="78" fill="#0A4D68" stroke="#FBBF24" stroke-width="3"/>
+            <path d="M242 155 Q266 135 290 150 Q314 135 338 155 L338 112 Q314 98 290 112 Q266 98 242 112 Z" fill="#FFFFFF"/>
+            <line x1="290" y1="112" x2="290" y2="150" stroke="#0A4D68" stroke-width="3"/>
+            <!-- Estudantes diversos -->
+            <circle cx="55" cy="55" r="14" fill="#FBBF24"/>
+            <circle cx="55" cy="140" r="14" fill="#FFFFFF"/>
+            <circle cx="55" cy="230" r="14" fill="#7DD3FC"/>
+            <circle cx="290" cy="188" r="12" fill="#FBBF24"/>
+          </svg>
+          <figcaption class="figcaption-ad">
+            <strong>#PraTodosVerem / Audiodescrição:</strong> Ilustração vetorial em fundo azul-petróleo escuro. Três caminhos coloridos (branco, azul-claro e âmbar) partem de diferentes pontos à esquerda e convergem para um círculo central com um livro aberto branco, simbolizando que múltiplas rotas de aprendizagem levam ao mesmo direito ao conhecimento.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Seção 1: Educação Anticapacitista -->
+    <section class="section" id="anticapacitismo" aria-labelledby="titulo-anticapacitismo">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Seção 1 • Fundamentos Éticos e Pedagógicos</span>
+            <h2 id="titulo-anticapacitismo">Educação Anticapacitista: O que precisamos desconstruir</h2>
+            <p class="section-intro">
+              O capacitismo é a discriminação que pressupõe que pessoas sem deficiência são o padrão de "normalidade" e capacidade. Na escola, ele aparece quando exigimos que o estudante se molde a uma aula única, em vez de transformarmos o ambiente escolar.
+            </p>
+          </div>
+          <button type="button" class="btn btn-ouvir" data-speak-section="anticapacitismo">
+            🔊 Ouvir esta seção
+          </button>
+        </div>
+
+        <!-- Comparativo Modelo Médico vs Modelo Social -->
+        <div class="modelos-grid">
+          <article class="card card-modelo-medico">
+            <span class="badge-tag badge-erro">Modelo a Superar</span>
+            <h3>Modelo Médico (Foco no "Déficit")</h3>
+            <p>
+              Enxerga a deficiência exclusivamente como um problema individual a ser "corrigido" ou "compensado". Gera práticas segregadoras, expectativas rebaixadas e atividades simplificadas sem intencionalidade pedagógica.
+            </p>
+          </article>
+
+          <article class="card card-modelo-social">
+            <span class="badge-tag badge-sucesso">Referência da Rede</span>
+            <h3>Modelo Social (Foco nas Barreiras)</h3>
+            <p>
+              Compreende que a deficiência resulta da interação entre impedimentos corporais/intelectuais/sensoriais e as <strong>barreiras arquitetônicas, comunicacionais, metodológicas e atitudinais</strong>. Nosso papel docente é remover essas barreiras.
+            </p>
+          </article>
+        </div>
+
+        <!-- Cards Interativos Expansíveis -->
+        <div class="accordion-list">
+          <!-- Card A -->
+          <article class="accordion-item">
+            <h3>
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-inspiracao" id="btn-inspiracao">
+                <span>1. Fim da "Inspiração Pornográfica" (Discursos de Superação)</span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div id="panel-inspiracao" class="accordion-panel" role="region" aria-labelledby="btn-inspiracao" hidden>
+              <p>
+                Chamar estudantes com deficiência de "guerreiros", "anjos" ou "exemplos de superação" apenas por frequentarem a escola ou realizarem tarefas cotidianas desumaniza o sujeito e transforma seu direito à educação em espetáculo.
+              </p>
+              <p>
+                <strong>Na prática docente:</strong> Valorize o esforço acadêmico e as conquistas de aprendizagem pelos critérios pedagógicos da turma, da mesma forma que faz com qualquer outro estudante.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card B -->
+          <article class="accordion-item">
+            <h3>
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-infantilizacao" id="btn-infantilizacao">
+                <span>2. Combate à Infantilização e Promoção do Protagonismo</span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div id="panel-infantilizacao" class="accordion-panel" role="region" aria-labelledby="btn-infantilizacao" hidden>
+              <p>
+                Entregar desenhos infantis para adolescentes do Ensino Médio com deficiência intelectual ou falar em tom infantilizado desrespeita sua faixa etária, identidade e dignidade.
+              </p>
+              <p>
+                <strong>Na prática docente:</strong> Mantenha o tema curricular da série (ex.: Revolução Industrial, Genética, Literatura) e diversifique o formato de acesso (textos em leitura fácil, infográficos, vídeos legendados, debates guiados).
+              </p>
+            </div>
+          </article>
+
+          <!-- Card C -->
+          <article class="accordion-item">
+            <h3>
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="panel-linguagem" id="btn-linguagem">
+                <span>3. Linguagem Anticapacitista: Guia Prático "Evite → Prefira"</span>
+                <span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div id="panel-linguagem" class="accordion-panel" role="region" aria-labelledby="btn-linguagem" hidden>
+              <p>A linguagem constrói cultura escolar. Veja como atualizar expressões cotidianas no planejamento e no conselho de classe:</p>
+              <div class="linguagem-grid">
+                <div class="linguagem-card">
+                  <div class="evite-box">✗ Evite: "Portador de deficiência" ou "Aluno especial"</div>
+                  <div class="prefira-box">✓ Prefira: "Estudante com deficiência"</div>
+                  <p>Deficiência não se porta nem se larga; e o eufemismo "especial" reforça segregação.</p>
+                </div>
+                <div class="linguagem-card">
+                  <div class="evite-box">✗ Evite: "Sofre de autismo" ou "Preso à cadeira de rodas"</div>
+                  <div class="prefira-box">✓ Prefira: "Estudante autista" / "Usuário de cadeira de rodas"</div>
+                  <p>A cadeira de rodas não prende: ela garante mobilidade e autonomia.</p>
+                </div>
+                <div class="linguagem-card">
+                  <div class="evite-box">✗ Evite: "Dar uma força" ou "Fingir que não vê a deficiência"</div>
+                  <div class="prefira-box">✓ Prefira: "Garantir acessibilidade e recursos de apoio"</div>
+                  <p>Acessibilidade não é favor pessoal; é direito previsto na Lei Brasileira de Inclusão (LBI).</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Aside de Destaque -->
+        <aside class="aside-destaque" aria-label="Nota pedagógica de destaque">
+          <h3>Lema Internacional: "Nada sobre nós, sem nós"</h3>
+          <p>
+            Nenhuma decisão sobre adaptações, recursos de tecnologia assistiva ou estratégias avaliativas deve ignorar a escuta ativa do próprio estudante com deficiência. Pergunte diretamente a ele como aprende melhor, respeitando seu protagonismo e sua voz na sala de aula.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Seção 2: Os 3 Princípios do DUA na Prática (Abas WAI-ARIA) -->
+    <section class="section section-alt" id="principios-dua" aria-labelledby="titulo-dua">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Seção 2 • Arquitetura do Planejamento Universal</span>
+            <h2 id="titulo-dua">Os 3 Princípios do DUA na Prática</h2>
+            <p class="section-intro">
+              Use as abas abaixo (ou as setas Esquerda e Direita do teclado) para explorar como aplicar os três pilares do Desenho Universal para a Aprendizagem na realidade da escola estadual.
+            </p>
+          </div>
+          <button type="button" class="btn btn-ouvir" data-speak-section="principios-dua">
+            🔊 Ouvir esta seção
+          </button>
+        </div>
+
+        <div class="tabs-wrapper">
+          <div class="tablist" role="tablist" aria-label="Princípios do Desenho Universal para a Aprendizagem">
+            <button type="button" class="tab-btn" role="tab" id="tab-engajamento" aria-selected="true" aria-controls="panel-engajamento" tabindex="0">
+              <span>1. Múltiplas Formas de Engajamento</span>
+              <span class="tab-sub">O "Porquê" da aprendizagem</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" id="tab-representacao" aria-selected="false" aria-controls="panel-representacao" tabindex="-1">
+              <span>2. Múltiplas Formas de Representação</span>
+              <span class="tab-sub">O "O quê" da aprendizagem</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" id="tab-acao" aria-selected="false" aria-controls="panel-acao" tabindex="-1">
+              <span>3. Múltiplas Formas de Ação e Expressão</span>
+              <span class="tab-sub">O "Como" da aprendizagem</span>
+            </button>
+          </div>
+
+          <!-- Painel 1: Engajamento -->
+          <div id="panel-engajamento" class="tab-panel" role="tabpanel" aria-labelledby="tab-engajamento" tabindex="0">
+            <h3>Múltiplas Formas de Engajamento — O "Porquê" da Aprendizagem</h3>
+            <p>
+              Estudantes se motivam por razões diferentes. Alguns preferem desafios em grupo; outros precisam de previsibilidade, rotina clara e um ambiente livre de constrangimentos para se engajar.
+            </p>
+            <div class="estrategias-grid">
+              <article class="estrategia-card">
+                <h4>1. Escolhas Autênticas</h4>
+                <p>Permita que a turma escolha o recorte temático de uma pesquisa ou o papel que desempenhará no trabalho em equipe.</p>
+              </article>
+              <article class="estrategia-card">
+                <h4>2. Previsibilidade e Rotina</h4>
+                <p>Apresente no início da aula a pauta visual no quadro (objetivo, etapas e tempo estimado), reduzindo a ansiedade.</p>
+              </article>
+              <article class="estrategia-card">
+                <h4>3. Feedback Formativo</h4>
+                <p>Valorize o processo e o avanço individual, substituindo exposições punitivas por devolutivas claras e encorajadoras.</p>
+              </article>
+            </div>
+            <div class="exemplo-aula">
+              <h4>Exemplo Concreto na Rede Estadual (História / Sociologia):</h4>
+              <p>Ao trabalhar "Direitos Humanos", o docente apresenta a pauta no quadro e permite que os grupos escolham analisar um tema próximo da realidade do bairro (transporte, moradia, acessibilidade urbana ou cultura local), conectando o currículo à vida real.</p>
+            </div>
+          </div>
+
+          <!-- Painel 2: Representação -->
+          <div id="panel-representacao" class="tab-panel" role="tabpanel" aria-labelledby="tab-representacao" tabindex="0" hidden>
+            <h3>Múltiplas Formas de Representação — O "O quê" da Aprendizagem</h3>
+            <p>
+              Não existe um único formato de conteúdo ideal para todos. Oferecer a mesma informação por múltiplos canais (visual, auditivo, textual e tátil) beneficia estudantes surdos, cegos, disléxicos e toda a turma.
+            </p>
+            <div class="estrategias-grid">
+              <article class="estrategia-card">
+                <h4>1. Textos Acessíveis</h4>
+                <p>Use fontes sem serifa, parágrafos curtos, glossário de termos técnicos e versões digitais compatíveis com leitores de tela.</p>
+              </article>
+              <article class="estrategia-card">
+                <h4>2. Apoio Multimodal</h4>
+                <p>Combine explicação oral com mapas conceituais, vídeos com legenda oculta/Libras e descrição verbal de imagens e gráficos.</p>
+              </article>
+              <article class="estrategia-card">
+                <h4>3. Recursos Táteis e Concretos</h4>
+                <p>Utilize maquetes simples, gráficos em relevo com barbante ou objetos concretos para conceitos abstratos de Matemática e Ciências.</p>
+              </article>
+            </div>
+            <div class="exemplo-aula">
+              <h4>Exemplo Concreto na Rede Estadual (Biologia):</h4>
+              <p>Na aula sobre "Sistema Circulatório", o professor disponibiliza um resumo em linguagem clara, exibe um vídeo curto legendado, projeta um esquema colorido com descrição oral e traz um modelo tátil simples para exploração em grupo.</p>
+            </div>
+          </div>
+
+          <!-- Painel 3: Ação e Expressão -->
+          <div id="panel-acao" class="tab-panel" role="tabpanel" aria-labelledby="tab-acao" tabindex="0" hidden>
+            <h3>Múltiplas Formas de Ação e Expressão — O "Como" da Aprendizagem</h3>
+            <p>
+              Avaliar todos apenas por uma prova escrita cronometrada mede mais a velocidade de escrita do que o domínio do conteúdo. Flexibilizar os meios de expressão garante justiça avaliativa sem reduzir o rigor acadêmico.
+            </p>
+            <div class="estrategias-grid">
+              <article class="estrategia-card">
+                <h4>1. Cardápio Avaliativo</h4>
+                <p>Defina critérios claros de aprendizagem (rubrica) e permita entregas em texto, áudio/podcast, apresentação oral, quadrinhos ou mapa mental.</p>
+              </article>
+              <article class="estrategia-card">
+                <h4>2. Tecnologias Assistivas</h4>
+                <p>Autorize o uso de ditado por voz, softwares leitores de tela, calculadoras ou tempo estendido quando necessário.</p>
+              </article>
+              <article class="estrategia-card">
+                <h4>3. Andaimagem (Scaffolding)</h4>
+                <p>Divida trabalhos longos em etapas menores com checkpoints, ajudando estudantes com dificuldades em funções executivas.</p>
+              </article>
+            </div>
+            <div class="exemplo-aula">
+              <h4>Exemplo Concreto na Rede Estadual (Língua Portuguesa):</h4>
+              <p>Na análise de um conto literário, todos os estudantes devem identificar narrador, conflito e crítica social, mas podem entregar a análise como resenha escrita, episódio de podcast de 3 minutos ou apresentação em slides comentados.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 3: Laboratório Prático (Simulador Interativo) -->
+    <section class="section" id="simulador" aria-labelledby="titulo-simulador">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Seção 3 • Prática Reflexiva</span>
+            <h2 id="titulo-simulador">Laboratório Prático: Desafios de Sala de Aula</h2>
+            <p class="section-intro">
+              Analise 3 situações reais do cotidiano escolar e escolha a abordagem mais alinhada ao DUA e à educação anticapacitista. Você receberá feedback pedagógico imediato.
+            </p>
+          </div>
+          <button type="button" class="btn btn-ouvir" data-speak-section="simulador">
+            🔊 Ouvir esta seção
+          </button>
+        </div>
+
+        <div class="simulador-status">
+          <div class="placar-texto" id="simulador-placar" aria-live="polite">
+            Progresso da reflexão: 0 de 3 cenários alinhados ao DUA.
+          </div>
+          <button type="button" class="btn btn-outline" id="btn-reiniciar-simulador">
+            ↻ Reiniciar Simulador
+          </button>
+        </div>
+
+        <div class="simulador-lista" id="simulador-lista">
+          <!-- Cenário 1 -->
+          <article class="simulador-card" data-cenario="0">
+            <h3>Cenário 1: Planejamento de Avaliação Bimestral</h3>
+            <p>
+              Em uma turma do 1º ano do Ensino Médio, há um estudante com dislexia e outro com paralisia cerebral que utiliza comunicação alternativa. Como planejar a avaliação de Geografia sobre "Urbanização"?
+            </p>
+            <div class="opcoes-grupo" role="group" aria-label="Opções para o Cenário 1">
+              <button type="button" class="opcao-btn" data-correta="false" data-feedback="Atenção: aplicar uma prova mais fácil reduz a expectativa pedagógica (capacitismo) e segrega o estudante do objetivo curricular da turma.">
+                A) Aplicar uma prova bem mais simples apenas para esses dois estudantes, retirando metade do conteúdo.
+              </button>
+              <button type="button" class="opcao-btn" data-correta="true" data-feedback="Excelente! Essa escolha aplica o princípio de Múltiplas Formas de Ação e Expressão: mantém o mesmo objetivo curricular e rigor para todos, removendo barreiras no formato de resposta.">
+                B) Manter os mesmos critérios conceituais para toda a turma, oferecendo opção de entrega em prova com enunciados claros e tempo flexível, seminário oral ou produção visual/digital com apoio de tecnologia assistiva.
+              </button>
+              <button type="button" class="opcao-btn" data-correta="false" data-feedback="Atenção: manter uma prova única rígida ignora o Modelo Social da Deficiência e cria uma barreira metodológica que impede o estudante de demonstrar o que realmente aprendeu.">
+                C) Manter a prova dissertativa única de 50 minutos para todos, para garantir "igualdade" de condições.
+              </button>
+            </div>
+            <div class="feedback-box" id="feedback-0" aria-live="polite" hidden></div>
+          </article>
+
+          <!-- Cenário 2 -->
+          <article class="simulador-card" data-cenario="1">
+            <h3>Cenário 2: Atividade de Leitura em Sala</h3>
+            <p>
+              Você preparou um texto denso de 4 páginas impressas em fonte pequena para leitura silenciosa e interpretação imediata. Na turma, há estudantes com baixa visão, TDAH e diferentes ritmos de leitura. Qual a melhor estratégia?
+            </p>
+            <div class="opcoes-grupo" role="group" aria-label="Opções para o Cenário 2">
+              <button type="button" class="opcao-btn" data-correta="true" data-feedback="Excelente! Você aplicou Múltiplas Formas de Representação: organizou o texto de forma acessível para todos, combinou áudio/visual e respeitou diferentes ritmos sem estigmatizar ninguém.">
+                A) Disponibilizar o texto com fonte ampliada e seções bem divididas, oferecer versão digital compatível com leitor de tela/áudio e construir um mapa conceitual coletivo no quadro durante a discussão.
+              </button>
+              <button type="button" class="opcao-btn" data-correta="false" data-feedback="Atenção: dispensar o estudante da leitura o exclui do direito à aprendizagem e reforça a ideia capacitista de que ele não é capaz de participar da aula.">
+                B) Dispensar os estudantes com baixa visão e TDAH da leitura e pedir que apenas ouçam o resumo no final.
+              </button>
+              <button type="button" class="opcao-btn" data-correta="false" data-feedback="Atenção: expor um estudante à leitura em voz alta sem combinação prévia gera ansiedade e barreira emocional, contrariando o princípio de Engajamento do DUA.">
+                C) Pedir que cada estudante leia um parágrafo em voz alta de surpresa para manter a atenção da turma.
+              </button>
+            </div>
+            <div class="feedback-box" id="feedback-1" aria-live="polite" hidden></div>
+          </article>
+
+          <!-- Cenário 3 -->
+          <article class="simulador-card" data-cenario="2">
+            <h3>Cenário 3: Acolhimento Sem Capacitismo</h3>
+            <p>
+              Uma estudante usuária de cadeira de rodas concluiu com sucesso um projeto de Ciências e vai apresentá-lo na feira escolar. Como o docente deve introduzir a apresentação dela?
+            </p>
+            <div class="opcoes-grupo" role="group" aria-label="Opções para o Cenário 3">
+              <button type="button" class="opcao-btn" data-correta="false" data-feedback="Atenção: esse discurso é um exemplo clássico de 'inspiração pornográfica'. Ele desloca o foco do mérito científico da estudante para a deficiência como 'superação'.">
+                A) "Aplaudam essa guerreira que, mesmo na cadeira de rodas, superou seus limites e é uma lição de vida para nós!"
+              </button>
+              <button type="button" class="opcao-btn" data-correta="false" data-feedback="Atenção: falar pela estudante retira seu protagonismo e reforça a infantilização. O lema 'Nada sobre nós, sem nós' exige escuta e autonomia.">
+                B) Apresentar o trabalho no lugar dela para "poupá-la do esforço" diante do público.
+              </button>
+              <button type="button" class="opcao-btn" data-correta="true" data-feedback="Excelente! Você garantiu acessibilidade física no espaço e tratou a estudante com respeito, protagonismo e foco em sua produção intelectual.">
+                C) Garantir antecipadamente que o palco/estande tenha rampa e microfone acessível, e apresentá-la pelo nome e pelo tema da sua pesquisa científica, como faz com os demais estudantes.
+              </button>
+            </div>
+            <div class="feedback-box" id="feedback-2" aria-live="polite" hidden></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 4: Checklist Interativo de Planejamento DUA -->
+    <section class="section section-alt" id="checklist" aria-labelledby="titulo-checklist">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Seção 4 • Ferramenta de Trabalho Docente</span>
+            <h2 id="titulo-checklist">Checklist Interativo de Planejamento DUA</h2>
+            <p class="section-intro">
+              Antes de ir para a sala de aula, revise seu plano de aula marcando os itens contemplados. Você pode imprimir ou salvar em PDF o resumo do seu planejamento.
+            </p>
+          </div>
+          <button type="button" class="btn btn-ouvir" data-speak-section="checklist">
+            🔊 Ouvir esta seção
+          </button>
+        </div>
+
+        <div class="progresso-container">
+          <div class="progresso-topo">
+            <span>Progresso do Planejamento Inclusivo</span>
+            <span id="checklist-porcentagem" aria-live="polite">0% (0 de 9 itens)</span>
+          </div>
+          <div class="progresso-barra-trilha" role="progressbar" id="checklist-progressbar" aria-label="Progresso do checklist de planejamento DUA" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progresso-barra-preenchimento" id="checklist-barra"></div>
+          </div>
+        </div>
+
+        <div class="checklist-grid">
+          <!-- Grupo 1 -->
+          <div class="checklist-grupo">
+            <h3>1. Engajamento (Porquê)</h3>
+            <label class="check-item">
+              <input type="checkbox" class="dua-check">
+              <span>Apresentei os objetivos e a pauta da aula de forma clara e previsível.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="dua-check">
+              <span>Ofereci opções de escolha temática ou de organização (individual/dupla/grupo).</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="dua-check">
+              <span>Planejei um ambiente seguro, sem exposições constrangedoras ou discurso capacitista.</span>
+            </label>
+          </div>
+
+          <!-- Grupo 2 -->
+          <div class="checklist-grupo">
+            <h3>2. Representação (O quê)</h3>
+            <label class="check-item">
+              <input type="checkbox" class="dua-check">
+              <span>Disponibilizei o conteúdo em mais de um formato (texto, visual, áudio ou concreto).</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="dua-check">
+              <span>Verifiquei contraste, tamanho de fonte e legendas/audiodescrição nos materiais.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="dua-check">
+              <span>Incluí glossário ou explicação prévia de termos técnicos e abstratos.</span>
+            </label>
+          </div>
+
+          <!-- Grupo 3 -->
+          <div class="checklist-grupo">
+            <h3>3. Ação e Expressão (Como)</h3>
+            <label class="check-item">
+              <input type="checkbox" class="dua-check">
+              <span>Flexibilizei as formas de entrega mantendo o mesmo rigor nos objetivos de aprendizagem.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="dua-check">
+              <span>Garanti compatibilidade com tecnologias assistivas e tempo adequado de realização.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="dua-check">
+              <span>Dividi atividades complexas em etapas menores com devolutiva formativa.</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="checklist-acoes">
+          <button type="button" class="btn btn-primario" id="btn-imprimir-checklist">
+            🖨 Imprimir / Salvar Resumo em PDF
+          </button>
+          <button type="button" class="btn btn-outline" id="btn-limpar-checklist">
+            Limpar Marcações
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé Institucional -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>Colégio Estadual Dr. Mário A. T. de Freitas</h2>
+          <p>
+            Portal Formativo <strong>"DUA na Prática: Educação Anticapacitista"</strong> — Atividade desenvolvida para a disciplina de Acessibilidade e Inclusão no Design de Aprendizagens, do Programa de Desenvolvimento Educacional - PR SEED/PR
+          </p>
+        </div>
+        <div>
+          <h3>Declaração de Acessibilidade (WCAG 2.1 AA/AAA)</h3>
+          <ul class="footer-list">
+            <li>Navegue por todos os controles usando <strong>Tab</strong> e <strong>Shift + Tab</strong>.</li>
+            <li>Nas abas dos 3 Princípios do DUA, utilize as setas <strong>Esquerda / Direita</strong>, <strong>Home</strong> e <strong>End</strong>.</li>
+            <li>Utilize a barra superior para ajustar fonte, alto contraste, leitura fácil e narração em voz alta (pt-BR).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Universidade Estadual do Oeste do Paraná - UNIOESTE</span>
+        <span>Desenvolvido pelo acadêmico Tiago Junior Gobetti</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Portal Formativo "DUA na Prática: Educação Anticapacitista"
+     * Script Vanilla ES6+ focado em Acessibilidade WCAG 2.1 AA/AAA
+     */
+    (function () {
+      'use strict';
+
+      const announcer = document.getElementById('aria-announcer');
+
+      /**
+       * Anuncia mensagens dinâmicas para leitores de tela via aria-live="polite"
+       * @param {string} mensagem
+       */
+      function anunciar(mensagem) {
+        if (!announcer) return;
+        announcer.textContent = '';
+        setTimeout(() => {
+          announcer.textContent = mensagem;
+        }, 50);
+      }
+
+      /* ======================================================================
+         1. BARRA DE ACESSIBILIDADE: FONTE, CONTRASTE E LEITURA FÁCIL
+         ====================================================================== */
+      const htmlEl = document.documentElement;
+      let tamanhoFontePct = 100;
+      const MIN_FONTE = 85;
+      const MAX_FONTE = 135;
+
+      const btnDiminuir = document.getElementById('btn-diminuir-fonte');
+      const btnResetar = document.getElementById('btn-resetar-fonte');
+      const btnAumentar = document.getElementById('btn-aumentar-fonte');
+      const btnContraste = document.getElementById('btn-alto-contraste');
+      const btnLeitura = document.getElementById('btn-leitura-facil');
+
+      function aplicarFonte(novoTamanho) {
+        tamanhoFontePct = Math.max(MIN_FONTE, Math.min(MAX_FONTE, novoTamanho));
+        htmlEl.style.fontSize = tamanhoFontePct + '%';
+        anunciar(`Tamanho da fonte ajustado para ${tamanhoFontePct} por cento.`);
+      }
+
+      btnAumentar.addEventListener('click', () => aplicarFonte(tamanhoFontePct + 10));
+      btnDiminuir.addEventListener('click', () => aplicarFonte(tamanhoFontePct - 10));
+      btnResetar.addEventListener('click', () => aplicarFonte(100));
+
+      btnContraste.addEventListener('click', () => {
+        const ativo = htmlEl.getAttribute('data-contrast') === 'high';
+        if (ativo) {
+          htmlEl.removeAttribute('data-contrast');
+          btnContraste.setAttribute('aria-pressed', 'false');
+          anunciar('Modo alto contraste desativado.');
+        } else {
+          htmlEl.setAttribute('data-contrast', 'high');
+          btnContraste.setAttribute('aria-pressed', 'true');
+          anunciar('Modo alto contraste ativado.');
+        }
+      });
+
+      btnLeitura.addEventListener('click', () => {
+        const ativo = htmlEl.getAttribute('data-reading') === 'easy';
+        if (ativo) {
+          htmlEl.removeAttribute('data-reading');
+          btnLeitura.setAttribute('aria-pressed', 'false');
+          anunciar('Modo leitura fácil desativado.');
+        } else {
+          htmlEl.setAttribute('data-reading', 'easy');
+          btnLeitura.setAttribute('aria-pressed', 'true');
+          anunciar('Modo leitura fácil ativado com maior espaçamento de texto.');
+        }
+      });
+
+      /* ======================================================================
+         2. LEITOR DE TEXTO NATIVO (WEB SPEECH API - pt-BR)
+         ====================================================================== */
+      const btnPlay = document.getElementById('btn-tts-play');
+      const btnPause = document.getElementById('btn-tts-pause');
+      const btnStop = document.getElementById('btn-tts-stop');
+      const botoesOuvirSecao = document.querySelectorAll('[data-speak-section]');
+
+      const suportaTTS = 'speechSynthesis' in window;
+
+      function atualizarBotoesTTS(estado) {
+        if (estado === 'tocando') {
+          btnPause.disabled = false;
+          btnStop.disabled = false;
+          btnPause.textContent = '⏸ Pausar';
+        } else if (estado === 'pausado') {
+          btnPause.disabled = false;
+          btnStop.disabled = false;
+          btnPause.textContent = '▶ Retomar';
+        } else {
+          btnPause.disabled = true;
+          btnStop.disabled = true;
+          btnPause.textContent = '⏸ Pausar';
+        }
+      }
+
+      function narrarTexto(texto, descricao) {
+        if (!suportaTTS) {
+          anunciar('Seu navegador não oferece suporte ao leitor de texto em voz alta.');
+          return;
+        }
+        try {
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(texto);
+          utterance.lang = 'pt-BR';
+          utterance.rate = 1;
+
+          utterance.onstart = () => {
+            atualizarBotoesTTS('tocando');
+            anunciar(`Iniciando leitura em voz alta: ${descricao}.`);
+          };
+          utterance.onend = () => {
+            atualizarBotoesTTS('parado');
+            anunciar('Leitura em voz alta concluída.');
+          };
+          utterance.onerror = () => {
+            atualizarBotoesTTS('parado');
+          };
+
+          window.speechSynthesis.speak(utterance);
+        } catch (err) {
+          anunciar('Não foi possível iniciar a narração.');
+        }
+      }
+
+      btnPlay.addEventListener('click', () => {
+        const mainEl = document.getElementById('conteudo-principal');
+        if (mainEl) {
+          narrarTexto(mainEl.innerText, 'página principal');
+        }
+      });
+
+      btnPause.addEventListener('click', () => {
+        if (!suportaTTS) return;
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+          atualizarBotoesTTS('tocando');
+          anunciar('Leitura retomada.');
+        } else if (window.speechSynthesis.speaking) {
+          window.speechSynthesis.pause();
+          atualizarBotoesTTS('pausado');
+          anunciar('Leitura pausada.');
+        }
+      });
+
+      btnStop.addEventListener('click', () => {
+        if (!suportaTTS) return;
+        window.speechSynthesis.cancel();
+        atualizarBotoesTTS('parado');
+        anunciar('Leitura interrompida.');
+      });
+
+      botoesOuvirSecao.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const secaoId = btn.getAttribute('data-speak-section');
+          const secaoEl = document.getElementById(secaoId);
+          if (secaoEl) {
+            const titulo = secaoEl.querySelector('h2')?.textContent || 'seção selecionada';
+            narrarTexto(secaoEl.innerText, titulo);
+          }
+        });
+      });
+
+      /* ======================================================================
+         3. MENU MOBILE RESPONSIVO ACESSÍVEL
+         ====================================================================== */
+      const btnMenuMobile = document.getElementById('btn-menu-mobile');
+      const navPrincipal = document.getElementById('nav-principal');
+
+      btnMenuMobile.addEventListener('click', () => {
+        const aberto = navPrincipal.classList.toggle('aberto');
+        btnMenuMobile.setAttribute('aria-expanded', String(aberto));
+      });
+
+      navPrincipal.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          navPrincipal.classList.remove('aberto');
+          btnMenuMobile.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      /* ======================================================================
+         4. CARDS EXPANSÍVEIS (ACCORDION ACESSÍVEL)
+         ====================================================================== */
+      const accordionTriggers = document.querySelectorAll('.accordion-trigger');
+
+      accordionTriggers.forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const expandido = trigger.getAttribute('aria-expanded') === 'true';
+          const panelId = trigger.getAttribute('aria-controls');
+          const panel = document.getElementById(panelId);
+
+          trigger.setAttribute('aria-expanded', String(!expandido));
+          if (panel) {
+            panel.hidden = expandido;
+          }
+        });
+      });
+
+      /* ======================================================================
+         5. SISTEMA DE ABAS WAI-ARIA (3 PRINCÍPIOS DO DUA)
+         ====================================================================== */
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const tabPanels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+      function ativarAba(abaSelecionada, focar = true) {
+        tabs.forEach((tab) => {
+          const selecionada = tab === abaSelecionada;
+          tab.setAttribute('aria-selected', String(selecionada));
+          tab.setAttribute('tabindex', selecionada ? '0' : '-1');
+        });
+
+        tabPanels.forEach((panel) => {
+          const alvo = abaSelecionada.getAttribute('aria-controls');
+          panel.hidden = panel.id !== alvo;
+        });
+
+        if (focar) {
+          abaSelecionada.focus();
+        }
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => ativarAba(tab, false));
+
+        tab.addEventListener('keydown', (e) => {
+          let novoIndice = null;
+          if (e.key === 'ArrowRight') {
+            novoIndice = (index + 1) % tabs.length;
+          } else if (e.key === 'ArrowLeft') {
+            novoIndice = (index - 1 + tabs.length) % tabs.length;
+          } else if (e.key === 'Home') {
+            novoIndice = 0;
+          } else if (e.key === 'End') {
+            novoIndice = tabs.length - 1;
+          }
+
+          if (novoIndice !== null) {
+            e.preventDefault();
+            ativarAba(tabs[novoIndice], true);
+          }
+        });
+      });
+
+      /* ======================================================================
+         6. LABORATÓRIO PRÁTICO (SIMULADOR INTERATIVO)
+         ====================================================================== */
+      const cenarios = document.querySelectorAll('.simulador-card');
+      const placarEl = document.getElementById('simulador-placar');
+      const btnReiniciarSim = document.getElementById('btn-reiniciar-simulador');
+      const acertosPorCenario = new Set();
+
+      function atualizarPlacar() {
+        const total = cenarios.length;
+        const acertos = acertosPorCenario.size;
+        placarEl.textContent = `Progresso da reflexão: ${acertos} de ${total} cenários alinhados ao DUA.`;
+      }
+
+      cenarios.forEach((card) => {
+        const cenarioIdx = card.getAttribute('data-cenario');
+        const botoes = card.querySelectorAll('.opcao-btn');
+        const feedbackEl = document.getElementById(`feedback-${cenarioIdx}`);
+
+        botoes.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            botoes.forEach((b) => b.classList.remove('correta', 'incorreta'));
+
+            const ehCorreta = btn.getAttribute('data-correta') === 'true';
+            const textoFeedback = btn.getAttribute('data-feedback');
+
+            btn.classList.add(ehCorreta ? 'correta' : 'incorreta');
+            feedbackEl.hidden = false;
+            feedbackEl.className = 'feedback-box ' + (ehCorreta ? 'feedback-positivo' : 'feedback-reflexao');
+            feedbackEl.textContent = textoFeedback;
+
+            if (ehCorreta) {
+              acertosPorCenario.add(cenarioIdx);
+            } else {
+              acertosPorCenario.delete(cenarioIdx);
+            }
+            atualizarPlacar();
+          });
+        });
+      });
+
+      btnReiniciarSim.addEventListener('click', () => {
+        acertosPorCenario.clear();
+        cenarios.forEach((card) => {
+          const cenarioIdx = card.getAttribute('data-cenario');
+          card.querySelectorAll('.opcao-btn').forEach((b) => b.classList.remove('correta', 'incorreta'));
+          const feedbackEl = document.getElementById(`feedback-${cenarioIdx}`);
+          if (feedbackEl) {
+            feedbackEl.hidden = true;
+            feedbackEl.textContent = '';
+          }
+        });
+        atualizarPlacar();
+        anunciar('Simulador reiniciado.');
+      });
+
+      /* ======================================================================
+         7. CHECKLIST INTERATIVO DE PLANEJAMENTO DUA
+         ====================================================================== */
+      const checkboxes = Array.from(document.querySelectorAll('.dua-check'));
+      const barraProgresso = document.getElementById('checklist-barra');
+      const progressbarEl = document.getElementById('checklist-progressbar');
+      const textoPorcentagem = document.getElementById('checklist-porcentagem');
+      const btnLimparChecklist = document.getElementById('btn-limpar-checklist');
+      const btnImprimirChecklist = document.getElementById('btn-imprimir-checklist');
+
+      function atualizarChecklist() {
+        const total = checkboxes.length;
+        const marcados = checkboxes.filter((cb) => cb.checked).length;
+        const pct = Math.round((marcados / total) * 100);
+
+        barraProgresso.style.width = pct + '%';
+        progressbarEl.setAttribute('aria-valuenow', String(pct));
+        textoPorcentagem.textContent = `${pct}% (${marcados} de ${total} itens)`;
+      }
+
+      checkboxes.forEach((cb) => {
+        cb.addEventListener('change', atualizarChecklist);
+      });
+
+      btnLimparChecklist.addEventListener('click', () => {
+        checkboxes.forEach((cb) => { cb.checked = false; });
+        atualizarChecklist();
+        anunciar('Todas as marcações do checklist foram limpas.');
+      });
+
+      btnImprimirChecklist.addEventListener('click', () => {
+        window.print();
+      });
+    })();
+  </script>
+</body>
+</html>
